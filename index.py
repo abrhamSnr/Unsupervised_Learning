@@ -37,8 +37,6 @@ def k_means_clustring(df, k, learning_rate=10):
     centroid_history.pop()
     return centroid_history, lable_history
 
-# ------------- STREAMLIT APP LAYOUT ---------------- #
-
 st.set_page_config(page_title="K-Means Visualizer", layout="wide")
 
 st.title("K-Means Clustering Visualizer")
@@ -49,7 +47,6 @@ st.markdown(
     "centroids move and clusters form."
 )
 
-# ----- Sidebar controls ----- #
 st.sidebar.header("Settings")
 
 
@@ -57,12 +54,10 @@ n_clusters = st.sidebar.slider(
     "Number of clusters (k)", min_value=2, max_value=8, value=4, step=1
 )
 
-
 learning_rate = st.sidebar.number_input(
     "Learning Rate", min_value=0, max_value=100, value=10, step=1
 )
 
-# ----- Generate data ----- #
 X,y=make_blobs(n_samples=1000, centers=100, n_features=2)
 scaler = StandardScaler()
 normalized_data = scaler.fit_transform(X)
@@ -70,15 +65,12 @@ df = pd.DataFrame(normalized_data)
 
 st.write(f"Data shape: `{X.shape[0]} samples × {X.shape[1]} features`")
 
-# ----- Run K-Means and record history ----- #
 centroid_history, label_history = k_means_clustring(df, k=n_clusters, learning_rate=learning_rate)
 
-# ----- Choose iteration to visualize ----- #
 step = st.slider("Iteration", min_value=0, max_value=len(centroid_history) - 1, value=0)
 current_centroids = centroid_history[step]
 current_labels = label_history[step]
 
-# ----- Plot ----- #
 fig, ax = plt.subplots(figsize=(4, 4))
 scatter = ax.scatter(df[0],df[1],c=current_labels)
 ax.scatter(current_centroids[:, 0], current_centroids[:, 1], c='red', marker="X")
@@ -88,7 +80,6 @@ ax.set_ylabel("Feature 2")
 ax.grid(alpha=0.2)
 st.pyplot(fig, use_container_width=False)
 
-# ----- Info box ----- #
 st.markdown("### Iteration details")
 st.write(f"- Iteration: **{step}** out of **{len(centroid_history) - 1}**")
 st.write(
